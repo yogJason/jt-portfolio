@@ -3,7 +3,6 @@ import Card from './Card';
 import reactIcon from '../assets/logos/react.svg';
 import azureIcon from '../assets/logos/azure.svg';
 import netcoreIcon from '../assets/logos/.netcore.svg';
-import csharpIcon from '../assets/logos/csharp.svg';
 import { SiDatabricks, SiDocker, SiNextdotjs } from 'react-icons/si';
 
 import useScrollReveal from '../hooks/useScrollReveal';
@@ -56,7 +55,6 @@ const Skills = () => {
   const skillsList = [
     { icon: reactIcon, name: 'React' },
     { icon: SiNextdotjs, name: 'Next.js' },
-    { icon: csharpIcon, name: 'C#' },
     { icon: netcoreIcon, name: 'ASP.NET Core' },
     { icon: SiDocker, name: 'Docker' },
     { icon: SiDatabricks, name: 'Databricks' },

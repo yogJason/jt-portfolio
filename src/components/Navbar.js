@@ -60,6 +60,16 @@ const Navbar = () => {
             Skills
           </Link>
           <Link
+            to="testimonials"
+            spy={true}
+            smooth={true}
+            offset={-70}
+            duration={500}
+            className="text-sm sm:text-base text-text-light dark:text-text-dark hover:text-primary transition-all duration-200 cursor-pointer transform hover:scale-110"
+          >
+            Testimonials
+          </Link>
+          <Link
             to="contact"
             spy={true}
             smooth={true}

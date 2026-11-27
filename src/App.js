@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import Projects from './components/Projects';
 import About from './components/About';
 import Contact from './components/Contact';
+import Testimonials from './components/Testimonials';
 import headshotImage from './assets/logos/my-headshot.jpeg';
 
 function MainContent() {
@@ -39,6 +40,7 @@ function MainContent() {
         <Projects />
         <About />
         <Skills />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />

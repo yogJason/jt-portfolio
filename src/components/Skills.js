@@ -3,9 +3,15 @@ import Card from './Card';
 import reactIcon from '../assets/logos/react.svg';
 import azureIcon from '../assets/logos/azure.svg';
 import netcoreIcon from '../assets/logos/.netcore.svg';
-import { SiDatabricks, SiDocker, SiNextdotjs } from 'react-icons/si';
+import { SiDatabricks, SiDocker } from 'react-icons/si';
+import LakebaseIcon from './LakebaseIcon';
 
 import useScrollReveal from '../hooks/useScrollReveal';
+
+const iconColors = {
+  Docker: '#2496ED',
+  Databricks: '#FF3621',
+};
 
 const SkillCard = ({ icon, name, isVisible, delay }) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -33,8 +39,8 @@ const SkillCard = ({ icon, name, isVisible, delay }) => {
           'aria-label': `${name} icon`,
           className: `w-12 h-12 transition-transform duration-200 ${
             isHovered ? 'scale-110' : 'scale-100'
-          } ${name === 'Next.js' ? 'text-black dark:text-white' : ''}`,
-          color: name === 'Docker' ? '#2496ED' : name === 'Next.js' ? 'currentColor' : '#FF3621',
+          }`,
+          color: iconColors[name] || '#FF3621',
         })
       )}
       <div
@@ -54,10 +60,10 @@ const SkillCard = ({ icon, name, isVisible, delay }) => {
 const Skills = () => {
   const skillsList = [
     { icon: reactIcon, name: 'React' },
-    { icon: SiNextdotjs, name: 'Next.js' },
     { icon: netcoreIcon, name: 'ASP.NET Core' },
     { icon: SiDocker, name: 'Docker' },
     { icon: SiDatabricks, name: 'Databricks' },
+    { icon: LakebaseIcon, name: 'Lakebase' },
     { icon: azureIcon, name: 'Azure' },
   ];
 

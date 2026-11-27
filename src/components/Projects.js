@@ -44,13 +44,17 @@ const Portfolio = () => {
           <div className="p-6">
             <h3 className="text-2xl mb-4 text-text-light dark:text-text-dark">Course Content Builder</h3>
             <p className="text-textSecondary-light dark:text-textSecondary-dark mb-4">
-                Developed a course content builder with Next.js, TailwindCSS, and Azure AI Foundry that generates course materials through LLM workflows, replacing vendor-managed content generation and reducing annual operating costs by over $80,000.            </p>
+                Developed a course content builder with React, TailwindCSS, Databricks Lakebase, and Azure AI Foundry that generates course materials through LLM workflows, replacing vendor-managed content generation and reducing annual operating costs by over $80,000.
+            </p>
             <div className="flex flex-wrap gap-2">
               <span className="bg-background-light dark:bg-background-dark px-3 py-1 rounded-full text-sm text-textSecondary-light dark:text-textSecondary-dark">
-                Next.js
+                React
               </span>
               <span className="bg-background-light dark:bg-background-dark px-3 py-1 rounded-full text-sm text-textSecondary-light dark:text-textSecondary-dark">
                 TailwindCSS
+              </span>
+              <span className="bg-background-light dark:bg-background-dark px-3 py-1 rounded-full text-sm text-textSecondary-light dark:text-textSecondary-dark">
+                Lakebase (Postgres)
               </span>
               <span className="bg-background-light dark:bg-background-dark px-3 py-1 rounded-full text-sm text-textSecondary-light dark:text-textSecondary-dark">
                 Azure AI Foundry

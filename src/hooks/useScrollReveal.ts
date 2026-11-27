@@ -1,10 +1,25 @@
 import { useEffect, useRef } from 'react';
 
-const useScrollReveal = (effect = 'fade-up', delay = 0) => {
-  const ref = useRef(null);
+export type RevealEffect =
+  | 'fade-up'
+  | 'fade-down'
+  | 'fade-left'
+  | 'fade-right'
+  | 'zoom-in'
+  | 'zoom-out'
+  | 'flip-up'
+  | 'flip-down'
+  | 'spin-in'
+  | 'spin-up';
+
+const useScrollReveal = <T extends HTMLElement = HTMLElement>(
+  effect: RevealEffect = 'fade-up',
+  delay = 0
+) => {
+  const ref = useRef<T>(null);
 
   useEffect(() => {
-    const initialClasses = {
+    const initialClasses: Record<RevealEffect, string> = {
       'fade-up': 'opacity-0 translate-y-20 scale-95',
       'fade-down': 'opacity-0 -translate-y-20 scale-95',
       'fade-left': 'opacity-0 translate-x-20 scale-95',
@@ -17,7 +32,7 @@ const useScrollReveal = (effect = 'fade-up', delay = 0) => {
       'spin-up': 'opacity-0 -rotate-45 translate-y-20 scale-90',
     };
 
-    const finalClasses = {
+    const finalClasses: Record<RevealEffect, string> = {
       'fade-up': 'opacity-100 translate-y-0 scale-100',
       'fade-down': 'opacity-100 translate-y-0 scale-100',
       'fade-left': 'opacity-100 translate-x-0 scale-100',

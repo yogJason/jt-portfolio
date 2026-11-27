@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-scroll';
 import { useTheme } from '../hooks/useTheme';
 import { useScrollDirection } from '../hooks/useScrollDirection';

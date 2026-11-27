@@ -1,10 +1,17 @@
-import React from 'react';
 import { FaQuoteLeft } from 'react-icons/fa';
-import useScrollReveal from '../hooks/useScrollReveal';
+import useScrollReveal, { type RevealEffect } from '../hooks/useScrollReveal';
 import Card from './Card';
 
 // Excerpts from LinkedIn recommendations. Keep wording verbatim; use … for cuts.
-const testimonials = [
+interface Testimonial {
+  highlight: string;
+  quote: string;
+  name: string;
+  title: string;
+  initials: string;
+}
+
+const testimonials: Testimonial[] = [
   {
     highlight: "My 'right-hand' man",
     quote:
@@ -23,7 +30,13 @@ const testimonials = [
   },
 ];
 
-const TestimonialCard = ({ t, effect, delay }) => {
+interface TestimonialCardProps {
+  t: Testimonial;
+  effect: RevealEffect;
+  delay: number;
+}
+
+const TestimonialCard = ({ t, effect, delay }: TestimonialCardProps) => {
   const cardRef = useScrollReveal(effect, delay);
 
   return (

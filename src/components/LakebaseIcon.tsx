@@ -1,7 +1,7 @@
-import React from 'react';
+import type { IconType } from 'react-icons';
 
 // Lakebase mark: two pale bands over an orange band, split by a wave.
-const LakebaseIcon = ({ className = '', ...props }) => (
+const LakebaseIcon: IconType = ({ className = '', ...props }) => (
   <svg
     viewBox="0 0 48 48"
     xmlns="http://www.w3.org/2000/svg"

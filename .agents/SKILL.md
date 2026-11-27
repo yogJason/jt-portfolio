@@ -3,13 +3,13 @@ name: react-component
 description: >
   Use when creating a new React component, UI section, page section, or
   reusable element. Triggers for requests like "add a component", "create
-  a section", "build a card", "make a navbar", or any new .jsx file in src/.
+  a section", "build a card", "make a navbar", or any new .tsx file in src/.
 ---
 
 # React Component Skill — jt-portfolio
 
 ## Stack
-- React (functional components + hooks)
+- React + TypeScript (functional components + hooks), built with Vite
 - Tailwind CSS for all styling
 - No CSS modules, no inline styles unless absolutely necessary
 
@@ -18,10 +18,15 @@ All components go in `src/components/`. If it's a full page section, use `src/co
 
 ## Component template
 
-```jsx
-// src/components/ExampleCard.jsx
+```tsx
+// src/components/ExampleCard.tsx
 
-export default function ExampleCard({ title, description }) {
+interface ExampleCardProps {
+  title: string;
+  description: string;
+}
+
+export default function ExampleCard({ title, description }: ExampleCardProps) {
   return (
     <div className="rounded-2xl bg-white shadow-md p-6 hover:shadow-lg transition-shadow">
       <h3 className="text-xl font-semibold text-gray-900">{title}</h3>
@@ -33,14 +38,15 @@ export default function ExampleCard({ title, description }) {
 
 ## Rules to follow
 - Always use default exports
-- Props should be destructured in the function signature
+- Props should be destructured in the function signature and typed with an interface
+- Keep `strict` TypeScript happy: run `npm run typecheck` before finishing
 - Use Tailwind utility classes only — no custom CSS unless Tailwind cannot do it
 - Keep components focused — one responsibility per component
 - If the component needs state, use useState/useEffect at the top of the function
 - Add a hover/transition class when the component is interactive (buttons, cards, links)
 
 ## Naming conventions
-- PascalCase for component files and function names: `ProjectCard.jsx`
+- PascalCase for component files and function names: `ProjectCard.tsx`
 - camelCase for props and variables
 - Descriptive names — `HeroSection` not `Section1`
 

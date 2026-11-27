@@ -1,11 +1,10 @@
-import React from 'react';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 const Portfolio = () => {
-  const portfolioRef = useScrollReveal('fade-up', 0);
-  const portfolioCard1Ref = useScrollReveal('fade-right', 200);
-  const portfolioCard2Ref = useScrollReveal('fade-left', 400);
-  const portfolioCard3Ref = useScrollReveal('fade-right', 600);
+  const portfolioRef = useScrollReveal<HTMLElement>('fade-up', 0);
+  const portfolioCard1Ref = useScrollReveal<HTMLDivElement>('fade-right', 200);
+  const portfolioCard2Ref = useScrollReveal<HTMLDivElement>('fade-left', 400);
+  const portfolioCard3Ref = useScrollReveal<HTMLDivElement>('fade-right', 600);
 
   return (
     <section 

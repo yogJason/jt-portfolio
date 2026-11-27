@@ -1,5 +1,3 @@
-import React from 'react';
-
 const Footer = () => {
   return (
     <footer className="w-full bg-surface-light dark:bg-surface-dark py-4 px-8 text-center border-t border-background-light dark:border-background-dark mt-auto">

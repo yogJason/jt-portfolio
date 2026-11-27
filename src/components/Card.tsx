@@ -1,12 +1,14 @@
-import React from 'react';
+import type { ReactNode, Ref } from 'react';
 
-const Card = ({ 
-  title, 
-  children, 
-  className = '',
-  cardRef,
-  id
-}) => {
+interface CardProps {
+  title?: string;
+  children: ReactNode;
+  className?: string;
+  cardRef?: Ref<HTMLElement>;
+  id?: string;
+}
+
+const Card = ({ title, children, className = '', cardRef, id }: CardProps) => {
   return (
     <section 
       ref={cardRef}

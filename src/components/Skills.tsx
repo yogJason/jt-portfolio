@@ -4,16 +4,27 @@ import reactIcon from '../assets/logos/react.svg';
 import azureIcon from '../assets/logos/azure.svg';
 import netcoreIcon from '../assets/logos/.netcore.svg';
 import { SiDatabricks, SiDocker } from 'react-icons/si';
+import type { IconType } from 'react-icons';
 import LakebaseIcon from './LakebaseIcon';
 
 import useScrollReveal from '../hooks/useScrollReveal';
 
-const iconColors = {
+const iconColors: Record<string, string> = {
   Docker: '#2496ED',
   Databricks: '#FF3621',
 };
 
-const SkillCard = ({ icon, name, isVisible, delay }) => {
+interface Skill {
+  icon: string | IconType;
+  name: string;
+}
+
+interface SkillCardProps extends Skill {
+  isVisible: boolean;
+  delay: number;
+}
+
+const SkillCard = ({ icon, name, isVisible, delay }: SkillCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -58,7 +69,7 @@ const SkillCard = ({ icon, name, isVisible, delay }) => {
 };
 
 const Skills = () => {
-  const skillsList = [
+  const skillsList: Skill[] = [
     { icon: reactIcon, name: 'React' },
     { icon: netcoreIcon, name: 'ASP.NET Core' },
     { icon: SiDocker, name: 'Docker' },
